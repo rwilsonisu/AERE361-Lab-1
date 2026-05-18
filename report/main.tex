@@ -1,0 +1,146 @@
+\documentclass{article}
+
+% Adds the url command
+\usepackage{hyperref}
+% To remove paragraph indentation
+\usepackage{parskip}
+
+% Update these:
+\title{Lab 1 Report}
+\date{Due: 01/27/2026 @ 11:00 AM}
+\author{Ryan Wilson}
+
+
+
+
+\begin{document}
+
+\maketitle
+\newpage
+
+\section{Exercise 1}
+Executive summary:\\
+Using the command \texttt{ls -t -1} to list the files in order of time vertically, I found the most recent file to be modified to be the file \texttt{README.md}.
+
+
+Command: \texttt{ls -t -1}
+
+Disphering output:\\
+From the output, I knew that the list was ordered by time due to the \texttt{-t} option, so I looked for the most recently modified file that was not the newly created file named \texttt{latest-file.info}. The only other file to appear in my lab directory titled ``lab-1-s2026-rwilsonisu'' is the \texttt{README.md} file, in turn being my answer for this exercise.
+
+
+Options used:
+\begin{itemize}
+    \item{\texttt{-t} organizes ls by the most recent file edited, in this case it was \texttt{README.md}}.
+    \item{\texttt{-1} orders the files vertically instead of horizontally, allowing for less clutter.}
+\end{itemize}
+
+Sources of informtion:
+\begin{itemize}
+    \item{TA: Showed me that I can use -1 to list items vertically rather than horizontally.}
+\end{itemize}
+
+
+
+
+\newpage
+\section{Exercise 2}
+Executive summary:\\
+Using the command \texttt{ls -A | wc -l}, I found the number of objects in my lab directory before adding \texttt{count.info}. In this case, the objects are the \texttt{.md, .tex, .pdf, and .info} files.
+
+Command: \texttt{ls -A | wc -l}
+
+Disphering output:\\
+From the output, I knew that the only objects (files) counted were the ones listed in the executive summary section above due to the \texttt{-A} option. The \texttt{-A} option lists ``almost all'' the entries except for implied \texttt{. and ..} (current and parent directory) entries. This means that only the \texttt{.md, .tex, .pdf, and .info} files were counted, excluding the \texttt{.sh, .aux, .log, etc.} files from the count.\\Also, from the output, I knew that the number of objects counted was correct because of the \texttt{-l} option, which counts the number of newline counts of a directory, in this case being the files in my lab directory. Using the commands \texttt{ls -A and wc -l} paired with the pipe option, \texttt{|}, the terminal printed a value of ``7.'' This value is the total number of \texttt{.md, .tex, .pdf, and .info} files currently in my lab directory.
+
+Options used:
+\begin{itemize}
+    \item{\texttt{-A} lists almost all the files in a directory, excluding implied, or hidden, ones linked to the current and parent directories.}
+    \item{\texttt{-l} prints the newline counts of a directory.}
+    \item{\texttt{|} (pipe) connects two or more commands by connecting the input of one to the output of another.}
+\end{itemize}
+
+Sources of informtion:
+\begin{itemize}
+    \item{\url{https://www.geeksforgeeks.org/linux-unix/piping-in-unix-or-linux/}}
+\end{itemize}
+
+
+
+
+\newpage
+\section{Exercise 3}
+Executive summary:\\
+Using the command \texttt{whereis -b ls}, I located the full path to the binary of the program \texttt{ls}.
+
+Command: \texttt{whereis -b ls}
+
+
+Disphering output:\\
+From the output, I knew I had found the full path of the to the binary of the program \texttt{ls}. This is because the output started with a \texttt{``/''}, indicating the start of a full path, while ending with \texttt{ls}, indicating that I came to the correct destination.\\
+Initially, when typing \texttt{whereis ls} into the terminal, I was prompted with much more information than what I needed, so I used the \texttt{-b} option to narrow down my search to only binaries. I knew I was only searching for binaries because of the \texttt{/bin} statement in the output.
+
+Options used:
+\begin{itemize}
+    \item{\texttt{-b} searches only for binary elements.}
+\end{itemize}
+
+Sources of informtion:
+\begin{itemize}
+    \item{Referenced the \texttt{--help} option for \texttt{whereis}.}
+\end{itemize}
+
+
+
+
+\newpage
+\section{Exercise 4}
+Executive summary:\\
+Using the command \texttt{find / -name README.txt |\& grep -v ``Permission denied''}, I found every file in the Linux system with the name \texttt{``README.txt''}.
+
+Command: \texttt{find / -name README.txt |\& grep -v ``Permission denied''}
+
+Disphering output:\\
+From the output, I knew I had found every file in the Linux system with the name \texttt{``README.txt''} because every output line started with a \texttt{``/''}, indicating the start of a full path, and ending with \texttt{README.txt}, indicating that I had rewched the final destination of a file titled \texttt{README.txt}. I used the \texttt{find} command to directly search for a file, the \texttt{``/''} specification to denote that I want to search the entire Linux system rather than a single directory, and the \texttt{-name README.txt} option to search for files that are only titled \texttt{README.txt}, as the command is case-sensitive.\\
+When initially running this command, I found the majority of outputs to have a standard error that reads ``Permission denied,'' which made my search for the necessary files much harder. To help me narrow down my search to exactly what I need, I used the \texttt{grep} command to specify what I wanted the terminal to output. I did this by excluding the phrase ``Permission denied'' from my search by using the \texttt{-v ``Permission denied''} option which inverts the match, selecting only non-matching lines, or lines that \underline{don't} contain the phrase ``Permission denied.''\\
+Finally, I used the pipeline operator, \texttt{|\&}, redirecting the standard error (2) of the left side of the pipe into the standard output (1) of the right side of the pipe. This means that any file containing the error phrase of ``Permission denied'' is redirected to standard error and discarded, while any file titled README.txt is redirected to standard output and displayed in the terminal.
+
+Options used:
+\begin{itemize}
+    \item{\texttt{/} specifies what directory to start the search in, in this case being the entire Linux system.}
+    \item{\texttt{-name} tells the \texttt{find} command to look for files that exactly match the name provided.}
+    \item{\texttt{-v} inverts the match of \texttt{grep} and excludes the phrase provided.}
+    \item{\texttt{|\&} redirects standard error of the left side of the pipe into standard output of the right side of the pipe.}
+\end{itemize}
+
+Sources of informtion:
+\begin{itemize}
+    \item{Referenced the \texttt{--help} option quite a bit for both \texttt{find} and \texttt{grep}}
+    \item{\url{https://man7.org/linux/man-pages/man1/bash.1.html}}
+\end{itemize}
+
+
+
+
+\newpage
+\section{Exercise 5}
+Executive summary:\\
+Using the command \texttt{htop}, I was able to find the live-updating information page that displays Linux's CPU usage, memory usage, running programs, and more.
+
+Command: \texttt{htop}
+
+Disphering output:\\
+From the displayed output, I knew I had found the correct command due to the output constantly displaying live updates on various statistics of the current Linux system. These statitstics included CPU usage, percent memory usage, total address space (VIRT), how many tasks are running, and much more. The command \texttt{htop} is the visually friendly version of \texttt{top} which more or less display the same information, just in different formats.
+
+Options used:
+\begin{itemize}
+    \item{None}
+\end{itemize}
+
+Sources of informtion:
+\begin{itemize}
+    \item{\url{https://www.geeksforgeeks.org/linux-unix/htop-command-in-linux-with-examples/}}
+    \item{\url{https://www.geeksforgeeks.org/linux-unix/top-command-in-linux-with-examples/}}
+\end{itemize}
+
+\end{document}
